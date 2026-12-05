@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useCavos } from '@cavos/kit/react';
-import { OnrampUnavailableError, type OnrampNetwork } from '@cavos/kit';
+import { OnrampClosedError, OnrampUnavailableError, type OnrampNetwork, type OnrampStatus } from '@cavos/kit';
 import type { Chain } from '@/lib/chains';
 
 const NETWORK: Partial<Record<Chain, OnrampNetwork>> = {
@@ -13,31 +13,44 @@ const NETWORK: Partial<Record<Chain, OnrampNetwork>> = {
 const UNAVAILABLE: Record<string, string> = {
   onramp_disabled: 'Card deposits are not enabled for this app.',
   onramp_unavailable: 'Card deposits are not available for you here.',
-  onramp_network_unavailable: 'This backend serves the other mode (live keys serve mainnet only).',
+  onramp_network_unavailable: 'Development apps buy on devnet/testnet, production apps on mainnet.',
   no_wallet: 'This wallet is not registered yet. Try again in a moment.',
 };
 
+const RESULT: Record<OnrampStatus, string> = {
+  initialized: 'Closed before buying.',
+  requires_payment: 'Closed before paying.',
+  fulfillment_processing: 'Paid. The USDC is on its way to this wallet.',
+  fulfillment_complete: 'Done. The USDC was sent to this wallet.',
+  rejected: 'Stripe declined the purchase.',
+};
+
 /**
- * Buy USDC with a card into this wallet through Stripe's hosted onramp.
- * The backend locks the destination to the wallet it has on record.
- * Sandbox: OTP 000000, SSN 000000000, card 4242 4242 4242 4242, ≤ 100 USD.
+ * Buy USDC with a card into this wallet through Stripe's onramp, in a Cavos
+ * modal over this page. The backend locks the destination to the wallet it has
+ * on record. Sandbox: OTP 000000, SSN 000000000, address line 1
+ * address_full_match, card 4242 4242 4242 4242.
  */
 export function DepositPanel({ chain }: { chain: Chain }) {
   const { openOnramp } = useCavos();
   const network = NETWORK[chain];
-  const [state, setState] = useState<'idle' | 'opening' | 'opened' | 'error'>('idle');
+  const [state, setState] = useState<'idle' | 'open' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   if (!network) return null;
 
   const deposit = async () => {
-    setState('opening');
+    setState('open');
     setMessage('');
     try {
-      const session = await openOnramp(network);
-      setState('opened');
-      setMessage(`Stripe opened in a new tab. Purchase ${session.onrampId.slice(0, 8)}.`);
+      const result = await openOnramp(network);
+      setState('done');
+      setMessage(result.status ? RESULT[result.status] : 'Closed.');
     } catch (error) {
+      if (error instanceof OnrampClosedError) {
+        setState('idle');
+        return;
+      }
       setState('error');
       setMessage(
         error instanceof OnrampUnavailableError
@@ -59,10 +72,10 @@ export function DepositPanel({ chain }: { chain: Chain }) {
       <button
         type="button"
         onClick={deposit}
-        disabled={state === 'opening'}
+        disabled={state === 'open'}
         className="mt-3 rounded-md bg-brand px-3 py-2 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover disabled:opacity-60"
       >
-        {state === 'opening' ? 'Opening Stripe…' : 'Buy USDC'}
+        {state === 'open' ? 'Buying…' : 'Buy USDC'}
       </button>
       {message && (
         <p className={`mt-2 text-[12.5px] ${state === 'error' ? 'text-red-600' : 'text-muted'}`}>{message}</p>
