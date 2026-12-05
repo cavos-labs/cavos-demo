@@ -13,7 +13,7 @@ const NETWORK: Partial<Record<Chain, OnrampNetwork>> = {
 const UNAVAILABLE: Record<string, string> = {
   onramp_disabled: 'Card deposits are not enabled for this app.',
   onramp_unavailable: 'Card deposits are not available for you here.',
-  onramp_network_unavailable: 'Development apps buy on devnet/testnet, production apps on mainnet.',
+  onramp_network_unavailable: 'Card deposits are not offered on this network.',
   no_wallet: 'This wallet is not registered yet. Try again in a moment.',
 };
 
