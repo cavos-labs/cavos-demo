@@ -5,6 +5,7 @@ import { useCavos } from '@cavos/kit/react';
 import { BalancePanel } from './devtools/BalancePanel';
 import { SendPanel } from './devtools/SendPanel';
 import { SignPanel } from './devtools/SignPanel';
+import { DepositPanel } from './devtools/DepositPanel';
 import { SecurityPanel } from './devtools/SecurityPanel';
 import { StellarUsdcSendPanel } from './devtools/StellarUsdcSendPanel';
 import { CHAINS, type Chain } from '@/lib/chains';
@@ -107,6 +108,11 @@ export function DevTools({ chain, deviceApproval }: { chain: Chain; deviceApprov
           <div className="px-5 py-4">
             <BalancePanel chain={chain} stellar={stellar} />
           </div>
+          {(chain === 'solana' || chain === 'stellar') && (
+            <div className="px-5 py-4">
+              <DepositPanel chain={chain} />
+            </div>
+          )}
           <div className="px-5 py-4">
             <SendPanel chain={chain} stellar={stellar} />
           </div>
