@@ -29,7 +29,7 @@ export function storeDeviceApproval(value: DeviceApproval): void {
 }
 
 const CHAIN_KEY = 'cavos-demo:passkey-chain';
-const CHAINS = ['starknet', 'solana', 'stellar'] as const;
+const CHAINS = ['starknet', 'solana', 'stellar', 'evm'] as const;
 export type PasskeyChain = (typeof CHAINS)[number];
 
 /**

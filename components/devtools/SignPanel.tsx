@@ -23,7 +23,7 @@ function toHex(bytes: Uint8Array): string {
 /**
  * Off-chain message signing demo. Lets the user sign an arbitrary message with
  * the wallet's key and inspect the resulting signature (curve / publicKey /
- * hex). Works on all three chains via `useCavos().signMessage`.
+ * hex). Works on every chain via `useCavos().signMessage`.
  */
 export function SignPanel({ chain }: Props) {
   const { signMessage } = useCavos();
@@ -134,7 +134,7 @@ export function SignPanel({ chain }: Props) {
       <p className="mt-2 text-[11px] leading-relaxed text-muted">
         Off-chain — nothing is sent or broadcast. The signature proves the{' '}
         {meta.label} wallet owner endorsed the message. Verification format
-        depends on the chain ({result?.curve ?? 'secp256r1 / ed25519'}).
+        depends on the chain ({result?.curve ?? 'stark, ed25519 or secp256k1'}).
       </p>
     </Section>
   );
