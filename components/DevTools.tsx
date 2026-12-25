@@ -3,11 +3,13 @@
 import { useState } from 'react';
 import { useCavos } from '@cavos/kit/react';
 import { BalancePanel } from './devtools/BalancePanel';
+import { EvmPanel } from './devtools/EvmPanel';
 import { SendPanel } from './devtools/SendPanel';
 import { SignPanel } from './devtools/SignPanel';
 import { SecurityPanel } from './devtools/SecurityPanel';
 import { StellarUsdcSendPanel } from './devtools/StellarUsdcSendPanel';
 import { CHAINS, type Chain } from '@/lib/chains';
+import { DEFAULT_EVM_CHAIN_ID, evmAddressUrl } from '@/lib/evm';
 import type { DeviceApproval } from '@/lib/deviceApproval';
 import { useStellarBootstrap } from '@/lib/stellar/bootstrap';
 
@@ -25,6 +27,8 @@ export function DevTools({ chain, deviceApproval }: { chain: Chain; deviceApprov
     meta: CHAINS[c],
     address: (c === chain ? address : session?.wallet(c)?.address) ?? null,
   }));
+  const [evmChainId, setEvmChainId] = useState(DEFAULT_EVM_CHAIN_ID);
+  const explorerUrl = address && (chain === 'evm' ? evmAddressUrl(evmChainId, address) : meta.explorer(address, 'address'));
   const [copiedAddr, setCopiedAddr] = useState(false);
 
   const copyAddr = (text: string) => {
@@ -87,14 +91,16 @@ export function DevTools({ chain, deviceApproval }: { chain: Chain; deviceApprov
                 >
                   {copiedAddr ? 'Copied' : `Copy ${meta.label} address`}
                 </button>
-                <a
-                  href={meta.explorer(address, 'address')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[12.5px] font-semibold text-brand hover:text-brand-hover"
-                >
-                  Explorer
-                </a>
+                {explorerUrl && (
+                  <a
+                    href={explorerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12.5px] font-semibold text-brand hover:text-brand-hover"
+                  >
+                    Explorer
+                  </a>
+                )}
               </div>
             )}
           </div>
@@ -104,12 +110,18 @@ export function DevTools({ chain, deviceApproval }: { chain: Chain; deviceApprov
         </div>
 
         <div className="divide-y divide-line">
-          <div className="px-5 py-4">
-            <BalancePanel chain={chain} stellar={stellar} />
-          </div>
-          <div className="px-5 py-4">
-            <SendPanel chain={chain} stellar={stellar} />
-          </div>
+          {chain === 'evm' ? (
+            <EvmPanel chainId={evmChainId} setChainId={setEvmChainId} />
+          ) : (
+            <>
+              <div className="px-5 py-4">
+                <BalancePanel chain={chain} stellar={stellar} />
+              </div>
+              <div className="px-5 py-4">
+                <SendPanel chain={chain} stellar={stellar} />
+              </div>
+            </>
+          )}
           {chain === 'stellar' && (
             <div className="px-5 py-4">
               <StellarUsdcSendPanel stellar={stellar} />

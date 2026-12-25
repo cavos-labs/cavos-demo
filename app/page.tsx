@@ -35,7 +35,7 @@ export default function Page() {
   // another on the client, and React discards the tree.
   const [deviceApproval, setDeviceApproval] = useState<DeviceApproval>('passkey');
 
-  // Which chains the session configures, and which one is in view. All three
+  // Which chains the session configures, and which one is in view. All of them
   // can share an enclave session. A passkey is still one chain.
   const [viewChain, setViewChain] = useState<Chain>('solana');
   const [selectedChains, setSelectedChains] = useState<Chain[]>(['solana']);

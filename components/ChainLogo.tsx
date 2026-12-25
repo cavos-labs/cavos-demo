@@ -3,6 +3,7 @@ import type { Chain } from '@/lib/chains';
 // Official chain logos, sourced from cryptologos.cc (public, brand-correct SVGs):
 //  - Solana:   https://cryptologos.cc/logos/solana-sol-logo.svg
 //  - Stellar:  https://cryptologos.cc/logos/stellar-xlm-logo.svg
+//  - Ethereum: https://cryptologos.cc/logos/ethereum-eth-logo.svg
 //  - Starknet: https://cryptologos.cc/logos/starknet-token-strk-logo.svg
 //
 // Inlined (not hotlinked) so the demo never depends on an external host, and
@@ -31,6 +32,15 @@ const LOGOS: Record<Chain, { viewBox: string; body: string }> = {
     viewBox: '0 0 236.36 200',
     body: `<path fill="#08B5E5" d="M203,26.16l-28.46,14.5-137.43,70a82.49,82.49,0,0,1-.7-10.69A81.87,81.87,0,0,1,158.2,28.6l16.29-8.3,2.43-1.24A100,100,0,0,0,18.18,100q0,3.82.29,7.61a18.19,18.19,0,0,1-9.88,17.58L0,129.57V150l25.29-12.89,0,0,8.19-4.18,8.07-4.11v0L186.43,55l16.28-8.29,33.65-17.15V9.14Z"/>
     <path fill="#08B5E5" d="M236.36,50,49.78,145,33.5,153.31,0,170.38v20.41l33.27-16.95,28.46-14.5L199.3,89.24A83.45,83.45,0,0,1,200,100,81.87,81.87,0,0,1,78.09,171.36l-1,.53-17.66,9A100,100,0,0,0,218.18,100c0-2.57-.1-5.14-.29-7.68a18.2,18.2,0,0,1,9.87-17.58l8.6-4.38Z"/>`,
+  },
+  evm: {
+    viewBox: '0 0 784.37 1277.39',
+    body: `<path fill="#343434" d="M392.07 0 383.5 29.11 383.5 873.74 392.07 882.29 784.13 650.54z"/>
+    <path fill="#8C8C8C" d="M392.07 0 0 650.54 392.07 882.29 392.07 472.33z"/>
+    <path fill="#3C3C3B" d="M392.07 956.52 387.24 962.41 387.24 1263.28 392.07 1277.38 784.37 724.89z"/>
+    <path fill="#8C8C8C" d="M392.07 1277.38 392.07 956.52 0 724.89z"/>
+    <path fill="#141414" d="M392.07 882.29 784.13 650.54 392.07 472.33z"/>
+    <path fill="#393939" d="M0 650.54 392.07 882.29 392.07 472.33z"/>`,
   },
   starknet: {
     viewBox: '0 0 158 158',

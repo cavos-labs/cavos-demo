@@ -38,6 +38,19 @@ A fresh Stellar address can come to life two ways, and the Balance panel offers 
 
 Each unclaimed claimable locks 25 USDC + 0.5 XLM of treasury reserve. A Reserve-created account has no Cavos on-chain envelope, so it only unlocks on the browser that created it.
 
-## The kit dependency
+## Trying a kit that is not released yet
 
-This demo uses [`@cavos/kit@0.2.4`](https://www.npmjs.com/package/@cavos/kit): multi-chain session, Cavos vault, lazy deploy, and the modal's `inline` render mode plus `backgroundColor` / `radius` / `appLogo` theming.
+Install a local build with `npm install ../kit/cavos-kit-X.Y.Z.tgz`. The hosted vault serves the published kit, so run the vault of the local one next to the demo:
+
+```bash
+npm run vault    # http://localhost:3003/vault, against the live Cavos backend
+npm run dev
+```
+
+with `NEXT_PUBLIC_CAVOS_VAULT_URL=http://localhost:3003/vault` in `.env.local`. In the Cavos dashboard, the app needs `http://localhost:3000` as an allowed web origin. Google, Apple, GitHub and Telegram also need `http://localhost:3003/vault/login/callback` as a callback URL. Email codes do not.
+
+Before merging, change `@cavos/kit` to the published version: the local file does not exist anywhere else.
+
+## EVM
+
+One address on every EVM testnet the kit knows. Pick the network in the panel. The account pays its own fees, so get some of the network's own asset from the faucet link before sending.

@@ -1,7 +1,7 @@
 // Chain metadata for the demo. `Chain` matches the kit's internal union
-// ('starknet' | 'solana' | 'stellar') — it isn't re-exported from the React
+// ('starknet' | 'solana' | 'stellar' | 'evm') — it isn't re-exported from the React
 // entry, so we redeclare it here as a stable literal union.
-export type Chain = 'solana' | 'stellar' | 'starknet';
+export type Chain = 'solana' | 'stellar' | 'starknet' | 'evm';
 export type NetworkEnv = 'mainnet' | 'testnet';
 
 export interface ChainMeta {
@@ -42,6 +42,9 @@ const starknetExplorer = (value: string, kind: 'tx' | 'address') =>
     ? `https://sepolia.voyager.online/tx/${value}`
     : `https://sepolia.voyager.online/contract/${value}`;
 
+// Any EVM testnet; the panel links to the explorer of the network in view.
+const evmExplorer = (value: string, kind: 'tx' | 'address') => `https://sepolia.basescan.org/${kind}/${value}`;
+
 export const CHAINS: Record<Chain, ChainMeta> = {
   solana: {
     key: 'solana',
@@ -74,9 +77,18 @@ export const CHAINS: Record<Chain, ChainMeta> = {
     feeToken: '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
     faucetUrl: 'https://starknet-faucet.vercel.app',
   },
+  evm: {
+    key: 'evm',
+    label: 'EVM',
+    symbol: 'ETH',
+    decimals: 18,
+    explorer: evmExplorer,
+    faucet: 'none',
+    canSendNative: true,
+  },
 };
 
-export const CHAIN_LIST = [CHAINS.starknet, CHAINS.solana, CHAINS.stellar];
+export const CHAIN_LIST = [CHAINS.evm, CHAINS.starknet, CHAINS.solana, CHAINS.stellar];
 
 /** Format a base-unit bigint amount as a human-readable string. */
 export function formatNative(amount: bigint, decimals: number, maxFraction = 4): string {
