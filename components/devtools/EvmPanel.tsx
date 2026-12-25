@@ -6,7 +6,6 @@ import { evmExplorerTxUrl, type CavosEvm } from '@cavos/kit/evm';
 import { ArrowDownToLine, Check, ExternalLink, RefreshCw, Send } from 'lucide-react';
 import { formatNative, parseNative } from '@/lib/chains';
 import { EVM_TESTNETS, FAUCETS, USDC, USDC_DECIMALS, USDC_FAUCET, evmNetworkOf } from '@/lib/evm';
-import { Section } from './BalanceSection';
 
 const NATIVE_DECIMALS = 18;
 const FIELD =
@@ -178,6 +177,15 @@ export function EvmPanel({ chainId, setChainId }: Props) {
         </Section>
       </div>
     </>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{title}</p>
+      {children}
+    </div>
   );
 }
 
