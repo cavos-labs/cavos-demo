@@ -40,7 +40,7 @@ Each unclaimed claimable locks 25 USDC + 0.5 XLM of treasury reserve. A Reserve-
 
 ## Trying a kit that is not released yet
 
-`package.json` points at a local build, `../kit/cavos-kit-0.8.0.tgz`. The hosted vault serves the published kit, so run the vault of the local one next to the demo:
+Install a local build with `npm install ../kit/cavos-kit-X.Y.Z.tgz`. The hosted vault serves the published kit, so run the vault of the local one next to the demo:
 
 ```bash
 npm run vault    # http://localhost:3003/vault, against the live Cavos backend
